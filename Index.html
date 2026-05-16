@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Condominios | Inmobiliaria Perú</title>
+  <meta name="description" content="Soluciones sustentables con el tiempo. Servicios profesionales de administración, limpieza y seguridad.">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/fk6R1Ypc/Recurso-27.png" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    /* Estilos personalizados para animaciones y utilidades */
+    .fade-in { animation: fadeIn 0.5s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-slate-50 antialiased selection:bg-amber-500 selection:text-white text-slate-800 font-sans">
+
+  <!-- NAVBAR -->
+  <header>
+    <nav id="nav-header" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-4 sm:py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex justify-between items-center">
+        <button id="btn-menu" class="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase transition-colors text-slate-900 bg-white/80 px-2 py-2 sm:px-3 rounded-md hover:text-amber-500">
+          <i class="ph ph-list text-lg"></i>
+          <span class="hidden sm:inline">Menú</span>
+        </button>
+        <div class="flex-1 flex justify-center">
+          <a href="#" class="p-1 sm:p-2 rounded transition-all duration-300 bg-white/90 shadow-sm">
+            <img src="https://i.postimg.cc/fk6R1Ypc/Recurso-27.png" alt="Logo Inmobiliaria" class="h-8 sm:h-12 object-contain" />
+          </a>
+        </div>
+        <a href="#contacto-form" class="text-[10px] sm:text-xs font-semibold tracking-widest uppercase border border-amber-500 text-amber-500 bg-white/80 px-3 sm:px-4 py-2 rounded-md hover:bg-amber-500 hover:text-slate-900 transition-colors">
+          Cotizar
+        </a>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-900/95 flex-col justify-center items-center text-white p-4 hidden">
+      <button id="btn-close-menu" class="absolute top-6 right-6 text-white hover:text-amber-500">
+        <i class="ph ph-x text-3xl"></i>
+      </button>
+      <div class="flex flex-col items-center space-y-6 sm:space-y-8 text-xl sm:text-2xl font-serif text-center">
+        <a href="#nosotros" class="menu-link hover:text-amber-500 transition-colors">Nuestra Esencia</a>
+        <a href="#servicios" class="menu-link hover:text-amber-500 transition-colors">Servicios Exclusivos</a>
+        <a href="#beneficios" class="menu-link hover:text-amber-500 transition-colors">Beneficios Adicionales</a>
+        <a href="#noticias" class="menu-link hover:text-amber-500 transition-colors">Novedades y Comunicados</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero-section" class="relative h-[80vh] sm:h-screen min-h-[500px] flex items-center justify-center text-center transition-all duration-1000 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop');">
+      <div class="absolute inset-0 bg-slate-900/50"></div>
+      <div class="relative z-10 px-4 max-w-4xl mx-auto flex flex-col items-center mt-16 sm:mt-20">
+        <span class="text-amber-400 tracking-[0.2em] sm:tracking-[0.4em] text-xs sm:text-base font-bold uppercase mb-4 sm:mb-6 block drop-shadow-md">Administración Inmobiliaria en Perú</span>
+        <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif text-white mb-6 sm:mb-8 leading-tight drop-shadow-lg px-2">Soluciones <span class="italic font-light">sustentables</span> <br class="hidden sm:block"/>con el tiempo</h1>
+        <p class="text-base sm:text-lg md:text-xl text-slate-100 font-medium max-w-2xl mx-auto mb-8 sm:mb-12 drop-shadow-md px-4">Comprometidos en brindar soluciones y seguridad a las familias que invierten en una propiedad.</p>
+        <a href="#nosotros" class="group flex items-center gap-3 sm:gap-4 bg-amber-500 text-slate-900 px-6 sm:px-10 py-3 sm:py-4 uppercase tracking-widest text-xs sm:text-sm font-bold hover:bg-white transition-all duration-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
+          Descubra Más <i class="ph ph-arrow-right font-bold group-hover:translate-x-2 transition-transform duration-500"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="py-16 sm:py-24 lg:py-32 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="order-2 lg:order-1 relative px-4 sm:px-0">
+            <div class="aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-lg sm:rounded-none bg-slate-100">
+              <img id="img-nosotros" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" alt="Equipo" class="w-full h-full object-cover transition-all duration-700" loading="lazy" />
+            </div>
+            <div class="hidden sm:block absolute -bottom-10 -right-10 w-64 h-64 bg-amber-500/10 z-[-1]"></div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2 class="text-amber-600 tracking-widest text-xs sm:text-sm font-semibold uppercase mb-3 sm:mb-4">Quiénes Somos</h2>
+            <h3 class="text-3xl sm:text-4xl md:text-5xl font-serif text-slate-900 mb-6 sm:mb-8 leading-snug">Gestión administrativa a la altura de su inversión</h3>
+            <div class="space-y-4 sm:space-y-6 text-slate-600 font-light leading-relaxed mb-8 sm:mb-10 text-sm sm:text-base">
+              <p>Somos una empresa dedicada a la <strong>gestión administrativa de condominios y edificios</strong>, comprometidos en brindar soluciones y seguridad a las familias que invierten en una propiedad.</p>
+              <p>Nuestro principal objetivo es brindar soluciones reales y sustentables en un entorno tranquilo, con la confianza de que su inmueble se encuentra en buenas manos.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-6 pt-6 sm:pt-8 border-t border-slate-200">
+              <div class="text-center"><i class="ph ph-medal text-3xl sm:text-4xl text-amber-600 mb-2"></i><span class="text-[10px] sm:text-xs tracking-wider uppercase font-semibold block">Calidad</span></div>
+              <div class="text-center"><i class="ph ph-shield-check text-3xl sm:text-4xl text-amber-600 mb-2"></i><span class="text-[10px] sm:text-xs tracking-wider uppercase font-semibold block">Transparencia</span></div>
+              <div class="text-center"><i class="ph ph-check-circle text-3xl sm:text-4xl text-amber-600 mb-2"></i><span class="text-[10px] sm:text-xs tracking-wider uppercase font-semibold block">Prestigio</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-16 sm:py-24 lg:py-32 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 sm:mb-20">
+          <h2 class="text-amber-600 tracking-widest text-xs sm:text-sm font-semibold uppercase mb-3 sm:mb-4">Experiencia de Servicio</h2>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-serif text-slate-900">Nuestros Servicios</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          <article class="group bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-shadow">
+            <div class="h-64 sm:h-80 overflow-hidden relative bg-slate-200">
+              <img id="img-srv-admin" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-serif text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">Administración</h4>
+              <p class="text-slate-600 font-light text-sm sm:text-base">Vigilamos los 365 días del año todos los bienes comunes, haciendo valer el reglamento interno.</p>
+            </div>
+          </article>
+          <article class="group bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-shadow">
+            <div class="h-64 sm:h-80 overflow-hidden relative bg-slate-200">
+              <img id="img-srv-limpieza" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-serif text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">Limpieza y Mantenimiento</h4>
+              <p class="text-slate-600 font-light text-sm sm:text-base">Personal profesional garantizando un servicio de primera bajo estándares de calidad.</p>
+            </div>
+          </article>
+          <article class="group bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-shadow sm:col-span-2 md:col-span-1">
+            <div class="h-64 sm:h-80 overflow-hidden relative bg-slate-200">
+              <img id="img-srv-seguridad" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-serif text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">Conserjería y Seguridad</h4>
+              <p class="text-slate-600 font-light text-sm sm:text-base">Control de accesos, registro de visitantes y control riguroso de estacionamiento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios" class="bg-white">
+      <div class="flex flex-col md:flex-row">
+        <div class="w-full md:w-1/2 p-8 sm:p-12 lg:p-24 flex flex-col justify-center bg-slate-50 order-2 md:order-1">
+          <i class="ph ph-device-mobile text-4xl text-amber-600 mb-4"></i>
+          <h3 class="text-2xl sm:text-3xl font-serif text-slate-900 mb-4">Gestión Digital 360°</h3>
+          <p class="text-slate-600 font-light leading-relaxed mb-4 text-sm sm:text-base">Utilizamos plataformas de vanguardia como <strong>Edificia</strong> y <strong>Vecinos 360</strong>.</p>
+          <ul class="space-y-3 text-slate-600 font-light text-sm">
+            <li class="flex items-center gap-2 border-b pb-2"><span class="text-amber-600">•</span> Siempre actualizados con la última generación.</li>
+            <li class="flex items-center gap-2 border-b pb-2"><span class="text-amber-600">•</span> Control total de condominios y oficinas.</li>
+          </ul>
+        </div>
+        <div id="img-ben-digital" class="w-full md:w-1/2 h-64 sm:h-[400px] order-1 md:order-2 bg-slate-200 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=2070&auto=format&fit=crop');"></div>
+      </div>
+      <div class="flex flex-col md:flex-row-reverse">
+        <div class="w-full md:w-1/2 p-8 sm:p-12 lg:p-24 flex flex-col justify-center bg-slate-900 text-white order-2 md:order-1">
+          <i class="ph ph-heartbeat text-4xl text-amber-500 mb-4"></i>
+          <h3 class="text-2xl sm:text-3xl font-serif mb-4">Servicio Médico Exclusivo</h3>
+          <p class="text-slate-300 font-light leading-relaxed mb-4 text-sm sm:text-base">Beneficio premium de visitas médicas calificadas.</p>
+          <ul class="space-y-3 text-slate-300 font-light text-sm">
+            <li class="flex items-center gap-2 border-b border-slate-800 pb-2"><span class="text-amber-500">✓</span> Capacitación GRATUITA a personal y residentes.</li>
+            <li class="flex items-center gap-2 border-b border-slate-800 pb-2"><span class="text-amber-500">✓</span> Consultas médicas a PRECIOS PROMOCIONALES.</li>
+          </ul>
+        </div>
+        <div id="img-ben-medico" class="w-full md:w-1/2 h-64 sm:h-[400px] order-1 md:order-2 bg-slate-200 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop');"></div>
+      </div>
+    </section>
+
+    <!-- CMS - NOTICIAS -->
+    <section id="noticias" class="py-16 sm:py-24 lg:py-32 bg-slate-50 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-10 border-b border-slate-200 pb-4">
+          <div class="mb-6 xl:mb-0">
+            <h2 class="text-amber-600 tracking-widest text-xs sm:text-sm font-semibold uppercase mb-2">Comunidad</h2>
+            <h3 class="text-3xl sm:text-4xl font-serif text-slate-900">Noticias y Comunicados</h3>
+          </div>
+          
+          <!-- Controles Administrador -->
+          <div id="admin-controls" class="hidden flex-wrap items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+            <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold bg-green-100 text-green-800 px-3 py-1.5 rounded-full mr-2"><i class="ph-fill ph-shield-check"></i> Maestro</span>
+            <button id="btn-open-email-modal" class="flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-3 py-2 rounded-lg font-bold hover:text-amber-600 text-xs sm:text-sm"><i class="ph ph-gear"></i> Correo</button>
+            <button id="btn-open-images-modal" class="flex items-center gap-2 bg-slate-900 text-amber-500 px-4 py-2 rounded-lg font-bold hover:bg-slate-800 text-xs sm:text-sm"><i class="ph ph-image"></i> Imágenes</button>
+            <button id="btn-open-news-modal" class="flex items-center gap-2 bg-amber-500 text-slate-900 px-4 py-2 rounded-lg font-bold hover:bg-amber-400 text-xs sm:text-sm"><i class="ph ph-plus"></i> Noticia</button>
+          </div>
+          <span id="badge-realtime" class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold bg-amber-100 text-amber-800 px-2 sm:px-3 py-1 rounded-full mt-4 xl:mt-0">✨ Actualizado en Tiempo Real</span>
+        </div>
+
+        <!-- Grid Noticias -->
+        <div id="noticias-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
+          <div class="col-span-full text-center py-12 text-slate-500 font-light"><i class="ph ph-spinner animate-spin text-2xl"></i> Cargando...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto-form" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-12 lg:gap-20">
+        <div class="w-full lg:w-5/12">
+          <h2 class="text-amber-600 tracking-widest text-xs font-semibold uppercase mb-3">Cotizar Servicios</h2>
+          <h3 class="text-3xl sm:text-4xl font-serif text-slate-900 mb-6">¿Listo para transformar su condominio?</h3>
+          <p class="text-slate-600 font-light text-sm sm:text-base">Déjenos sus datos y nos comunicaremos a la brevedad para brindarle una propuesta personalizada.</p>
+          <div class="space-y-4 mt-8">
+            <div class="flex items-center gap-4 text-slate-700">
+              <div class="bg-amber-100 p-3 rounded-full text-amber-600"><i class="ph-fill ph-phone text-xl"></i></div>
+              <div><p class="text-xs font-semibold uppercase text-slate-500">Llámenos directo</p><p class="font-serif text-xl font-bold">920 240 487</p></div>
+            </div>
+            <div class="flex items-center gap-4 text-slate-700">
+              <div class="bg-amber-100 p-3 rounded-full text-amber-600"><i class="ph-fill ph-envelope-simple text-xl"></i></div>
+              <div><p class="text-xs font-semibold uppercase text-slate-500">Escríbanos a</p><p id="display-email" class="font-serif text-lg font-bold">inmbperu@gmail.com</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-7/12">
+          <div class="bg-slate-50 p-6 sm:p-10 rounded-2xl border border-slate-100 shadow-xl relative overflow-hidden">
+            <!-- Overlay Exito -->
+            <div id="contact-success" class="hidden absolute inset-0 z-10 bg-white/95 flex-col items-center justify-center p-6 text-center fade-in">
+              <div class="bg-green-100 text-green-600 p-4 rounded-full mb-4"><i class="ph-fill ph-check-circle text-5xl"></i></div>
+              <h4 class="text-2xl font-serif text-slate-900 mb-2">¡Mensaje Enviado!</h4>
+              <p class="text-slate-600">Hemos recibido sus datos exitosamente.</p>
+              <button id="btn-reset-contact" class="mt-6 text-amber-600 font-semibold">Enviar otro mensaje</button>
+            </div>
+            
+            <form id="form-contacto" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="block text-xs font-bold text-slate-600 uppercase mb-2">Nombre</label><input id="cf-nombre" required type="text" class="w-full border p-3 rounded-lg outline-none focus:border-amber-500" /></div>
+                <div><label class="block text-xs font-bold text-slate-600 uppercase mb-2">Apellido</label><input id="cf-apellido" required type="text" class="w-full border p-3 rounded-lg outline-none focus:border-amber-500" /></div>
+              </div>
+              <div><label class="block text-xs font-bold text-slate-600 uppercase mb-2">Correo</label><input id="cf-email" required type="email" class="w-full border p-3 rounded-lg outline-none focus:border-amber-500" /></div>
+              <div><label class="block text-xs font-bold text-slate-600 uppercase mb-2">Teléfono</label><input id="cf-tel" required type="tel" class="w-full border p-3 rounded-lg outline-none focus:border-amber-500" /></div>
+              <div><label class="block text-xs font-bold text-slate-600 uppercase mb-2">Dirección del Condominio</label><input id="cf-dir" required type="text" class="w-full border p-3 rounded-lg outline-none focus:border-amber-500" /></div>
+              <button id="btn-submit-contact" type="submit" class="w-full bg-slate-900 text-white rounded-lg p-4 font-bold hover:bg-amber-500 hover:text-slate-900 transition-all flex justify-center items-center gap-2">
+                Solicitar Cotización
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="flex flex-col items-center justify-center gap-4 mb-8">
+        <img src="https://i.postimg.cc/fk6R1Ypc/Recurso-27.png" alt="Logo" class="h-12 object-contain bg-white p-1 rounded" />
+        <p class="text-slate-400 font-light text-sm max-w-md">Administración Inmobiliaria de prestigio. Soluciones sustentables con el tiempo.</p>
+      </div>
+      <div class="flex flex-col items-center pt-8 border-t border-slate-800">
+        <p class="text-xs text-slate-500 font-light mb-4">&copy; <span id="year"></span> Inmobiliaria Perú.</p>
+        <button id="btn-open-login" class="flex items-center gap-1 text-slate-600 hover:text-amber-500 text-xs transition-colors"><i class="ph-fill ph-lock"></i> Acceso Maestro</button>
+        <button id="btn-logout" class="hidden flex items-center gap-1 text-amber-500 hover:text-white text-xs transition-colors">Cerrar Sesión Maestro</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón WhatsApp -->
+  <a href="https://wa.me/51920240487" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-[#25D366] text-white p-3 sm:p-4 rounded-full shadow-[0_4px_14px_rgba(37,211,102,0.4)] hover:bg-[#20bd5a] hover:scale-110 transition-all duration-300 z-[9999] group flex items-center justify-center animate-bounce hover:animate-none">
+    <i class="ph-fill ph-whatsapp text-3xl"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs group-hover:ml-3 transition-all duration-500 ease-in-out text-sm font-bold tracking-wider hidden sm:block">
+      920 240 487
+    </span>
+  </a>
+
+  <!-- ================= MODALES CMS ================= -->
+
+  <!-- LOGIN -->
+  <div id="modal-login" class="fixed inset-0 z-50 bg-slate-900/80 hidden flex-col justify-center items-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl fade-in">
+      <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="ph-fill ph-lock text-amber-500"></i> Acceso Maestro</h3>
+      <form id="form-login">
+        <input id="login-pwd" type="password" placeholder="Clave: admin123" class="w-full border p-3 rounded-lg mb-4 outline-none focus:border-amber-500" />
+        <p id="login-err" class="text-red-500 text-xs hidden mb-4">Contraseña incorrecta</p>
+        <div class="flex gap-2">
+          <button type="button" id="btn-close-login" class="w-1/2 p-3 text-slate-600 bg-slate-100 rounded-lg font-bold">Cancelar</button>
+          <button type="submit" class="w-1/2 p-3 bg-slate-900 text-white rounded-lg font-bold">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIG CORREO -->
+  <div id="modal-email" class="fixed inset-0 z-50 bg-slate-900/80 hidden flex-col justify-center items-center p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl fade-in">
+      <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="ph-fill ph-gear text-amber-500"></i> Correo Receptor</h3>
+      <form id="form-email">
+        <input id="in-email" required type="email" class="w-full border p-3 rounded-lg mb-6 outline-none focus:border-amber-500" />
+        <div class="flex justify-end gap-3">
+          <button type="button" id="btn-close-email" class="px-5 py-2 text-slate-600 font-bold bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="submit" id="btn-save-email" class="px-6 py-2 bg-slate-900 text-amber-500 rounded-lg font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIG IMÁGENES -->
+  <div id="modal-images" class="fixed inset-0 z-50 bg-slate-900/80 hidden flex-col justify-center items-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto fade-in">
+      <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="ph-fill ph-image text-amber-500"></i> Cambiar Imágenes Web</h3>
+      <form id="form-images" class="space-y-3">
+        <div><label class="text-xs font-bold text-slate-500">PORTADA (HERO)</label><input id="im-hero" type="url" class="w-full border p-2 rounded text-sm"/></div>
+        <div><label class="text-xs font-bold text-slate-500">QUIÉNES SOMOS</label><input id="im-nosotros" type="url" class="w-full border p-2 rounded text-sm"/></div>
+        <div class="bg-slate-50 p-3 rounded"><h4 class="font-bold text-sm mb-2">SERVICIOS</h4>
+          <input id="im-s1" type="url" placeholder="Admin" class="w-full border p-2 rounded text-sm mb-2"/><input id="im-s2" type="url" placeholder="Limpieza" class="w-full border p-2 rounded text-sm mb-2"/><input id="im-s3" type="url" placeholder="Seguridad" class="w-full border p-2 rounded text-sm"/>
+        </div>
+        <div class="bg-slate-50 p-3 rounded"><h4 class="font-bold text-sm mb-2">BENEFICIOS</h4>
+          <input id="im-b1" type="url" placeholder="Digital" class="w-full border p-2 rounded text-sm mb-2"/><input id="im-b2" type="url" placeholder="Médico" class="w-full border p-2 rounded text-sm"/>
+        </div>
+        <div class="flex justify-end gap-3 pt-4">
+          <button type="button" id="btn-close-images" class="px-5 py-2 font-bold bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="submit" id="btn-save-images" class="px-6 py-2 bg-slate-900 text-amber-500 rounded-lg font-bold">Aplicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AGREGAR/EDITAR NOTICIA -->
+  <div id="modal-news" class="fixed inset-0 z-50 bg-slate-900/80 hidden flex-col justify-center items-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto fade-in">
+      <h3 id="news-modal-title" class="text-xl font-bold mb-4">Noticia</h3>
+      <form id="form-news" class="space-y-4">
+        <input type="hidden" id="n-id">
+        <div class="grid grid-cols-2 gap-4">
+          <input id="n-titulo" required placeholder="Título" class="border p-2 rounded w-full outline-none focus:border-amber-500" />
+          <input id="n-categoria" required placeholder="Categoría (Ej: Aviso)" class="border p-2 rounded w-full outline-none focus:border-amber-500" />
+          <input id="n-fecha" required placeholder="Fecha (Ej: 15 Marzo)" class="border p-2 rounded w-full outline-none focus:border-amber-500" />
+          <input id="n-img" type="url" placeholder="URL Imagen" class="border p-2 rounded w-full outline-none focus:border-amber-500" />
+        </div>
+        <textarea id="n-resumen" required placeholder="Resumen del comunicado..." rows="4" class="w-full border p-2 rounded outline-none focus:border-amber-500"></textarea>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" id="btn-close-news" class="px-5 py-2 font-bold bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="submit" id="btn-save-news" class="px-6 py-2 bg-amber-500 text-slate-900 rounded-lg font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- LÓGICA JAVASCRIPT (VANILLA + FIREBASE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, doc, addDoc, updateDoc, deleteDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // UTILIDADES DOM
+    const $ = id => document.getElementById(id);
+    const hide = id => { const el = $(id); if(el) { el.classList.add('hidden'); el.classList.remove('flex'); } };
+    const show = id => { const el = $(id); if(el) { el.classList.remove('hidden'); el.classList.add('flex'); } };
+    const val = id => $(id)?.value || '';
+    const setVal = (id, v) => { if($(id)) $(id).value = v || ''; };
+
+    // --- ESTADO GLOBAL ---
+    let isMaster = false;
+    let targetEmail = 'inmbperu@gmail.com';
+    let siteImages = {};
+    let noticiasList = [];
+    let dbUser = null;
+
+    // --- CONFIG FIREBASE ---
+    const rawAppId = typeof __app_id !== 'undefined' ? __app_id : 'inmobiliaria-peru-html';
+    const appId = rawAppId.split('/')[0];
+    
+    let firebaseConfig = { apiKey: "demo", authDomain: "demo", projectId: "demo" };
+    if(typeof __firebase_config !== 'undefined') firebaseConfig = JSON.parse(__firebase_config);
+    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // --- AUTENTICACIÓN ---
+    const initAuth = async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) { console.error("Error Auth:", err); }
+    };
+    initAuth();
+
+    onAuthStateChanged(auth, user => {
+      if(user) { dbUser = user; attachFirestoreListeners(); }
+    });
+
+    // --- FIRESTORE LISTENERS ---
+    function attachFirestoreListeners() {
+      // 1. Correo
+      onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'configuracion', 'contacto'), snap => {
+        if(snap.exists() && snap.data().email) {
+          targetEmail = snap.data().email;
+          $('display-email').innerText = targetEmail;
+        }
+      });
+
+      // 2. Imágenes
+      onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'configuracion', 'imagenes'), snap => {
+        if(snap.exists()) {
+          siteImages = snap.data();
+          if(siteImages.hero) $('hero-section').style.backgroundImage = `url('${siteImages.hero}')`;
+          if(siteImages.nosotros) $('img-nosotros').src = siteImages.nosotros;
+          if(siteImages.servicioAdmin) $('img-srv-admin').src = siteImages.servicioAdmin;
+          if(siteImages.servicioLimpieza) $('img-srv-limpieza').src = siteImages.servicioLimpieza;
+          if(siteImages.servicioSeguridad) $('img-srv-seguridad').src = siteImages.servicioSeguridad;
+          if(siteImages.beneficioDigital) $('img-ben-digital').style.backgroundImage = `url('${siteImages.beneficioDigital}')`;
+          if(siteImages.beneficioMedico) $('img-ben-medico').style.backgroundImage = `url('${siteImages.beneficioMedico}')`;
+        }
+      });
+
+      // 3. Noticias
+      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'noticias'), snap => {
+        noticiasList = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+        renderNoticias();
+      });
+    }
+
+    // --- RENDERIZADO NOTICIAS ---
+    function renderNoticias() {
+      const grid = $('noticias-grid');
+      grid.innerHTML = '';
+      
+      if(noticiasList.length === 0 && !isMaster) {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500">Aún no hay noticias publicadas.</div>';
+        return;
+      }
+
+      noticiasList.forEach(n => {
+        const art = document.createElement('article');
+        art.className = "bg-white rounded-lg shadow-sm border border-slate-100 flex flex-col group relative overflow-hidden";
+        
+        let adminControls = '';
+        if(isMaster) {
+          adminControls = `
+            <div class="absolute top-2 right-2 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button class="btn-edit bg-white p-2 rounded shadow text-amber-600 hover:bg-amber-50" data-id="${n.id}"><i class="ph-fill ph-pencil-simple"></i></button>
+              <button class="btn-delete bg-white p-2 rounded shadow text-red-600 hover:bg-red-50" data-id="${n.id}"><i class="ph-fill ph-trash"></i></button>
+            </div>
+          `;
+        }
+
+        art.innerHTML = `
+          ${adminControls}
+          <div class="h-48 relative bg-slate-200">
+            <img src="${n.imagen || 'https://placehold.co/600x400'}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">${n.categoria || 'Aviso'}</div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-xs text-amber-600 mb-2 font-bold">${n.fecha || ''}</span>
+            <h4 class="text-xl font-serif mb-3">${n.titulo || ''}</h4>
+            <p class="text-slate-600 text-sm line-clamp-3">${n.resumen || ''}</p>
+          </div>
+        `;
+        grid.appendChild(art);
+      });
+
+      // Listeners de edición/borrado
+      document.querySelectorAll('.btn-delete').forEach(b => b.addEventListener('click', async (e) => {
+        const id = e.currentTarget.dataset.id;
+        if(confirm('¿Eliminar esta noticia?')) await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'noticias', id));
+      }));
+      
+      document.querySelectorAll('.btn-edit').forEach(b => b.addEventListener('click', (e) => {
+        const n = noticiasList.find(x => x.id === e.currentTarget.dataset.id);
+        setVal('n-id', n.id); setVal('n-titulo', n.titulo); setVal('n-categoria', n.categoria);
+        setVal('n-fecha', n.fecha); setVal('n-img', n.imagen); setVal('n-resumen', n.resumen);
+        $('news-modal-title').innerText = 'Editar Noticia';
+        show('modal-news');
+      }));
+    }
+
+    // --- UI E INTERACCIONES ---
+    
+    // Scroll Navbar
+    window.addEventListener('scroll', () => {
+      const nav = $('nav-header');
+      if(window.scrollY > 50) { nav.classList.remove('bg-transparent', 'py-4', 'sm:py-6'); nav.classList.add('bg-slate-900', 'py-2', 'sm:py-3', 'shadow-lg'); }
+      else { nav.classList.add('bg-transparent', 'py-4', 'sm:py-6'); nav.classList.remove('bg-slate-900', 'py-2', 'sm:py-3', 'shadow-lg'); }
+    });
+
+    // Menú Móvil
+    if($('btn-menu')) $('btn-menu').addEventListener('click', () => show('mobile-menu'));
+    if($('btn-close-menu')) $('btn-close-menu').addEventListener('click', () => hide('mobile-menu'));
+    document.querySelectorAll('.menu-link').forEach(l => l.addEventListener('click', () => hide('mobile-menu')));
+
+    // Auth Modal
+    if($('btn-open-login')) $('btn-open-login').addEventListener('click', () => show('modal-login'));
+    if($('btn-close-login')) $('btn-close-login').addEventListener('click', () => hide('modal-login'));
+    if($('btn-logout')) $('btn-logout').addEventListener('click', () => { 
+      isMaster = false; hide('btn-logout'); show('btn-open-login'); hide('admin-controls'); show('badge-realtime'); renderNoticias(); 
+    });
+
+    if($('form-login')) {
+      $('form-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if(val('login-pwd') === 'admin123') {
+          isMaster = true; hide('modal-login'); setVal('login-pwd', ''); $('login-err').classList.add('hidden');
+          hide('btn-open-login'); show('btn-logout'); show('admin-controls'); hide('badge-realtime'); renderNoticias();
+        } else {
+          $('login-err').classList.remove('hidden');
+        }
+      });
+    }
+
+    // Configuración Correo Modal
+    if($('btn-config-email')) $('btn-config-email').addEventListener('click', () => { setVal('in-email', targetEmail); show('modal-email'); });
+    if($('btn-close-email')) $('btn-close-email').addEventListener('click', () => hide('modal-email'));
+    if($('form-email')) {
+      $('form-email').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('btn-save-email'); btn.disabled = true; btn.innerText = '...';
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'configuracion', 'contacto'), { email: val('in-email') }, {merge:true});
+        hide('modal-email'); btn.disabled = false; btn.innerText = 'Guardar';
+      });
+    }
+
+    // Configuración Imágenes Modal
+    if($('btn-config-images')) {
+      $('btn-config-images').addEventListener('click', () => {
+        setVal('im-hero', siteImages.hero); setVal('im-nosotros', siteImages.nosotros);
+        setVal('im-s1', siteImages.servicioAdmin); setVal('im-s2', siteImages.servicioLimpieza); setVal('im-s3', siteImages.servicioSeguridad);
+        setVal('im-b1', siteImages.beneficioDigital); setVal('im-b2', siteImages.beneficioMedico);
+        show('modal-images');
+      });
+    }
+    if($('btn-close-images')) $('btn-close-images').addEventListener('click', () => hide('modal-images'));
+    if($('form-images')) {
+      $('form-images').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('btn-save-images'); btn.disabled = true; btn.innerText = '...';
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'configuracion', 'imagenes'), {
+          hero: val('im-hero'), nosotros: val('im-nosotros'), servicioAdmin: val('im-s1'), servicioLimpieza: val('im-s2'),
+          servicioSeguridad: val('im-s3'), beneficioDigital: val('im-b1'), beneficioMedico: val('im-b2')
+        }, {merge:true});
+        hide('modal-images'); btn.disabled = false; btn.innerText = 'Aplicar';
+      });
+    }
+
+    // Noticias Modal
+    if($('btn-add-news')) {
+      $('btn-add-news').addEventListener('click', () => { 
+        $('form-news').reset(); setVal('n-id', ''); $('news-modal-title').innerText = 'Nueva Noticia'; show('modal-news'); 
+      });
+    }
+    if($('btn-close-news')) $('btn-close-news').addEventListener('click', () => hide('modal-news'));
+    if($('form-news')) {
+      $('form-news').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('btn-save-news'); btn.disabled = true; btn.innerText = '...';
+        const data = { titulo: val('n-titulo'), categoria: val('n-categoria'), fecha: val('n-fecha'), imagen: val('n-img'), resumen: val('n-resumen'), updatedAt: Date.now() };
+        const id = val('n-id');
+        if(id) { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'noticias', id), data); } 
+        else { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'noticias'), {...data, createdAt: Date.now()}); }
+        hide('modal-news'); btn.disabled = false; btn.innerText = 'Guardar';
+      });
+    }
+
+    // Formulario de Contacto (Usuario)
+    if($('form-contacto')) {
+      $('form-contacto').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if(!dbUser) return;
+        const btn = $('btn-submit-contact'); btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner animate-spin"></i> Procesando...';
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'users', dbUser.uid, 'contactos_recibidos'), {
+            nombre: val('cf-nombre'), apellido: val('cf-apellido'), email: val('cf-email'), telefono: val('cf-tel'), direccion: val('cf-dir'), destino: targetEmail, fecha_registro: new Date().toISOString()
+          });
+          show('contact-success'); $('form-contacto').reset();
+        } catch(err) { alert("Error al enviar. Intente más tarde."); }
+        btn.disabled = false; btn.innerHTML = 'Solicitar Cotización';
+      });
+    }
+    if($('btn-reset-contact')) $('btn-reset-contact').addEventListener('click', () => hide('contact-success'));
+
+  </script>
+</body>
+</html>
